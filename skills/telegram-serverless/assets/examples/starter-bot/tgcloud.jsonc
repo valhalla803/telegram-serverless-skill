@@ -1,0 +1,6 @@
+{
+  // Optional UTC cron schedules (each key must match a file in tgcloud/tasks/<name>.js)
+  // "schedules": {
+  //   "daily_cleanup": "0 3 * * *"
+  // }
+}

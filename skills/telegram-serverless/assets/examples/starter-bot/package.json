@@ -1,0 +1,16 @@
+{
+  "name": "telegram-serverless-starter-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check tgcloud/schema.js tgcloud/lib/*.js tgcloud/handlers/*.js tgcloud/tasks/*.js",
+    "status": "npx tgcloud status",
+    "diff": "npx tgcloud diff",
+    "push": "npx tgcloud push",
+    "migrate": "npx tgcloud migrate",
+    "webhook": "npx tgcloud webhook"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

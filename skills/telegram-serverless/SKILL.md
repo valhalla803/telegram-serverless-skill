@@ -15,6 +15,15 @@ Master guide for designing, architecting, building, testing, migrating, and oper
 4. `references/bot-patterns-playbook.md`: Battle-tested production bot patterns (persistent `file_id` media & multi-file bundles, forced subscription + `chat_join_request`, 1-step channel adding via forward/`@username`, multi-step wizard state machines, RBAC + Ban/Unban, configurable auto-delete, `protect_content`, Telegram Stars `XTR`, Guest Mode, and streaming drafts).
 5. `references/handlers-endpoints-miniapps.md`: Update handler routing & timing rules, Mini App static hosting (`https://app<app_id>.tgcloud.ai/`), zero-trust RPC `endpoints/` with `ctx.initData` and `EndpointError`, and UTC cron `schedules`.
 6. `references/cli-and-workflows.md`: Complete `@tgcloud/cli` command reference, authentication, cloud sandbox testing (`tgcloud run`), offline validation (`node --check`, `node:test`), safe production deployment sequence, and Python/grammY/Telegraf migration guide.
+7. `references/troubleshooting.md`: Dedicated symptom → cause → fix guide for `@tgcloud/cli` 0.2.0 / 0.3.0+ imports, layout, schema migrations, webhooks, tasks, Rich Messages, iOS tap issues, and Mini App RPC.
+8. `references/sources.md`: Authoritative official documentation URLs, platform changelog dates, and local verification log.
+
+## Bundled Scripts, Examples & Metadata
+
+- `scripts/lint-project.mjs`: Credential-free static linter for `tgcloud/` layout, flat directories, relative `.js` imports, forbidden Node/timer APIs, `.references()`, `editRichMessage`, `Date.now()` in tasks, and `tgcloud.jsonc` schedule checks.
+- `assets/examples/starter-bot/`: Minimal working bot using `@tgcloud/cli` 0.3.0+ (`tgcloud/schema.js`, `lib/`, `handlers/message.js`, `handlers/callback_query.js`, `tasks/send_reminder.js`, `tgcloud.jsonc`).
+- `assets/examples/ci/deploy.example.yml`: GitHub Actions CI/CD workflow using `TGCLOUD_TOKEN` from repository secrets.
+- `agents/openai.yaml`: Codex UI metadata (`display_name`, `short_description`, `default_prompt`).
 
 ## Architectural Decision Matrix (Choose the Best Approach First)
 
@@ -58,8 +67,8 @@ Before writing code, evaluate the bot's requirements against these defaults:
    - For `sendRichMessage`, keep direct `RichText` strings unescaped (never run `escapeHtml` on block text), put required `align` and `valign` on every table cell, and keep interactive `buttons` in top-level `type: 'buttons'` blocks (not inside `details` or `table` cells due to iOS client tap limitations).
 
 5. **Validate locally before deploying**
+   - Run `node <skill-dir>/scripts/lint-project.mjs <project-dir>` (credential-free static check for layout, imports, forbidden APIs, schedules, and secrets).
    - Run `node --check tgcloud/schema.js tgcloud/handlers/*.js tgcloud/tasks/*.js tgcloud/lib/*.js`.
-   - Audit for forbidden tokens (`setTimeout`, `setInterval`, `process.env`, `.references(`, `node:`) and broken/extensionless relative imports.
    - Test handlers/tasks on Telegram's cloud sandbox without deploying via `npx tgcloud run handlers/<type> '<json5>'` or `npx tgcloud run tasks/<name> '<json5>'`.
 
 6. **Follow the safe two-step deployment sequence**

@@ -60,13 +60,32 @@ cp -r /tmp/tg-skill/skills/telegram-serverless ~/.config/opencode/skills/
 ```text
 skills/telegram-serverless/
 ├── SKILL.md                                  # Core workflow, decision matrix, & gotchas
+├── agents/
+│   └── openai.yaml                           # Codex UI metadata
+├── scripts/
+│   └── lint-project.mjs                      # Credential-free static linter (tgcloud/ 0.3.0+ rules)
+├── assets/examples/
+│   ├── starter-bot/                          # Minimal bot: /start, callback button, SQLite, task
+│   └── ci/
+│       └── deploy.example.yml                # GitHub Actions deploy workflow using TGCLOUD_TOKEN
 └── references/
     ├── architecture-and-runtime.md           # Project layout, V8 isolate limits, imports
     ├── sdk-and-storage.md                    # sdk/api, sdk/db (SQLite), kv, cache, fetch, tasks
     ├── rich-messages-and-ui.md               # Bot API 9.4-10.5 sendRichMessage, tables, styled buttons
     ├── bot-patterns-playbook.md              # Persistent file_id bundles, forced sub, RBAC, auto-delete
     ├── handlers-endpoints-miniapps.md        # Update handlers, Stars (XTR), Mini Apps, RPC, cron
-    └── cli-and-workflows.md                  # @tgcloud/cli commands, sandbox testing, migrations
+    ├── cli-and-workflows.md                  # @tgcloud/cli commands, sandbox testing, migrations
+    ├── troubleshooting.md                    # Symptom -> cause -> fix diagnostic table
+    └── sources.md                            # Official sources, timeline, and verification log
+```
+
+## Offline Validation
+
+Run the credential-free linter and syntax checks on the bundled starter bot or any of your own projects:
+
+```bash
+node skills/telegram-serverless/scripts/lint-project.mjs skills/telegram-serverless/assets/examples/starter-bot
+node --check skills/telegram-serverless/scripts/lint-project.mjs
 ```
 
 ## License

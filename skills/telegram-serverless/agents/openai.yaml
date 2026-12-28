@@ -1,0 +1,4 @@
+interface:
+  display_name: "Telegram Serverless"
+  short_description: "Build, lint, migrate, and deploy bots & Mini Apps on Telegram Serverless (tgcloud 0.3.0+)."
+  default_prompt: "Use $telegram-serverless to design, build, lint, or deploy a Telegram Serverless bot or Mini App using the tgcloud/ layout."

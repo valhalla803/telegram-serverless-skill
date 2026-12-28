@@ -1,0 +1,48 @@
+# Example GitHub Actions workflow for deploying a Telegram Serverless project.
+# Store your bot's Serverless CLI access token as a repository secret named TGCLOUD_TOKEN.
+# Never hardcode tokens or commit `.tgcloud/`.
+
+name: Deploy Telegram Serverless Bot
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate-and-deploy:
+    runs-on: ubuntu-latest
+    env:
+      TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check JS syntax
+        run: node --check tgcloud/schema.js tgcloud/lib/*.js tgcloud/handlers/*.js tgcloud/tasks/*.js
+
+      # Optional: run the skill's credential-free linter if copied into your repo
+      # - name: Lint tgcloud project
+      #   run: node .agents/skills/telegram-serverless/scripts/lint-project.mjs .
+
+      - name: Deploy schema first (if schema.js changed)
+        run: npx tgcloud push schema
+
+      - name: Apply safe additive migrations only
+        run: npx tgcloud migrate --safe
+
+      - name: Deploy all modules, schedules, and static assets
+        run: npx tgcloud push
+
+      - name: Confirm webhook sync
+        run: npx tgcloud webhook
