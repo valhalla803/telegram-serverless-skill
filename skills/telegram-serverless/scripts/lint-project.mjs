@@ -246,14 +246,15 @@ function checkConfig() {
   try {
     const cfg = JSON.parse(stripped);
     if (cfg.schedules && typeof cfg.schedules === 'object') {
-      for (const [taskName, cron] of Object.entries(cfg.schedules)) {
+      for (const [scheduleName, entry] of Object.entries(cfg.schedules)) {
+        const taskName = typeof entry === 'string' ? scheduleName : entry?.task || scheduleName;
         const taskFile = path.join(tgcloudDir, 'tasks', `${taskName}.js`);
         if (!fs.existsSync(taskFile)) {
-          addError(cfgPath, 0, `Schedule "${taskName}" references missing task file tgcloud/tasks/${taskName}.js.`);
+          addError(cfgPath, 0, `Schedule "${scheduleName}" references missing task file tgcloud/tasks/${taskName}.js.`);
         }
-        const expr = typeof cron === 'string' ? cron : cron?.cron;
+        const expr = typeof entry === 'string' ? entry : entry?.cron;
         if (typeof expr === 'string' && expr.trim().split(/\s+/).length !== 5) {
-          addWarning(cfgPath, 0, `Schedule "${taskName}" cron expression "${expr}" should have 5 UTC fields.`);
+          addWarning(cfgPath, 0, `Schedule "${scheduleName}" cron expression "${expr}" should have 5 UTC fields.`);
         }
       }
     }
